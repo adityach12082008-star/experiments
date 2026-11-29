@@ -1,0 +1,27 @@
+## MAIN OBJECTIVE :-
+
+Create a movable rectangular viewport that displays only the portion of the original Wolverine bitmap inside it,
+without changing the bitmap's original size or position.
+
+## STEPS
+
+STEP-1 :
+project setup.
+
+STEP-2 :
+organise setup.
+
+STEP-3 :
+initialise raylib.
+
+STEP-4 :
+import bitmap.
+
+STEP-5 :
+draw bitmp.
+
+STEP-6 :
+draw viewbox.
+
+STEP-7 :
+implement clipping and moving
