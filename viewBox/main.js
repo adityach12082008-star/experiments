@@ -15,7 +15,7 @@ function grayscale(brightness) {
     r: brightness,
     g: brightness,
     b: brightness,
-    a: 255,
+    a: 200,
   };
 }
 
