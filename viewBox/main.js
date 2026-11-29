@@ -7,7 +7,13 @@ function setup() {
   r.SetTargetFPS(60);
 
   const bitmap = wolverine;
-  return { bitmap };
+  const viewBox = {
+    x: 200,
+    y: 200,
+    width: 200,
+    height: 200,
+  };
+  return { bitmap, viewBox };
 }
 
 function grayscale(brightness) {
@@ -29,8 +35,8 @@ function calcPixelDim(pixel, colIndex, rowIndex) {
 }
 
 function drawBitmap(bitmap, pixel) {
-  const height = bitmap.height;
-  const width = bitmap.width;
+  const height = bitmap.points.length;
+  const width = bitmap.points[0].length;
 
   for (let row = 0; row < height; row++)
     for (let col = 0; col < width; col++) {
@@ -47,6 +53,7 @@ function draw(world) {
   r.BeginDrawing();
   r.ClearBackground(r.BLACK);
 
+  r.DrawRectangleLinesEx(world.viewBox, 2, r.RED);
   drawBitmap(world.bitmap, { width: 20, height: 20 });
 
   r.EndDrawing();

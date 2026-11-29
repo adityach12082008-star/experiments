@@ -20,8 +20,6 @@ import bitmap.
 ~~STEP-5 :~~
 draw bitmp in such a way that have to be more liverage.
 
-STEP-6 :
-draw viewbox.
+~~Initialize and draw ViewBox and create a rectangle using DrawRectangleLinesEx().~~
 
-STEP-7 :
-implement clipping and moving
+Calculate crop coordinates and draw the cropped bitmap inside the ViewBox.
