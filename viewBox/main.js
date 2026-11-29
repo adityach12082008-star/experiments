@@ -1,21 +1,22 @@
 const r = require("raylib");
-const { aditya } = require("./aditya_grayscale.js");
+const { wolverine } = require("./wolverine.js");
 
 const setup = function () {
   r.SetTraceLogLevel(r.LOG_NONE);
   r.InitWindow(600, 600, "view box");
   r.SetTargetFPS(60);
 
-  let bitmap = aditya;
-  const pixel = { width: 1, height: 1 };
+  let bitmap = wolverine;
+  let croppedBitmap = {};
+  const pixel = { width: 20, height: 20 };
   const viewBox = {
     x: 0,
     y: 0,
     width: 200,
     height: 200,
-    speed: 7,
+    speed: 20,
   };
-  return { bitmap, pixel, viewBox };
+  return { bitmap, pixel, viewBox, croppedBitmap };
 };
 
 const grayscale = function (brightness) {
@@ -59,8 +60,10 @@ const cropBitmap = function (bitmap, rowStart, rowEnd, colStart, colEnd) {
     }
     points.push(row);
   }
+
   const width = points[0].length;
   const height = points.length;
+
   return { points, width, height };
 };
 
@@ -86,8 +89,7 @@ const update = function (world) {
   const rowStart = Math.floor(viewBox.y / pixel.height);
   const rowEnd = Math.floor((viewBox.y + viewBox.height) / pixel.height);
 
-  const croppedBitmap = cropBitmap(bitmap, rowStart, rowEnd, colStart, colEnd);
-  world.croppedBitmap = croppedBitmap;
+  world.croppedBitmap = cropBitmap(bitmap, rowStart, rowEnd, colStart, colEnd);
 };
 
 const draw = function (world) {
@@ -97,7 +99,6 @@ const draw = function (world) {
   r.BeginDrawing();
   r.ClearBackground(r.BLACK);
 
-  r.DrawRectangleLinesEx(world.viewBox, 2, r.RED);
   drawBitmap(world.croppedBitmap, world.pixel, { x, y });
 
   r.EndDrawing();
