@@ -1,19 +1,19 @@
 const r = require("raylib");
-const { wolverine } = require("./wolverine");
+const { aditya } = require("./aditya_grayscale.js");
 
 const setup = function () {
   r.SetTraceLogLevel(r.LOG_NONE);
   r.InitWindow(600, 600, "view box");
   r.SetTargetFPS(60);
 
-  let bitmap = wolverine;
-  const pixel = { size: 20, width: 20, height: 20 };
+  let bitmap = aditya;
+  const pixel = { width: 1, height: 1 };
   const viewBox = {
     x: 0,
     y: 0,
     width: 200,
     height: 200,
-    speed: pixel.size,
+    speed: 7,
   };
   return { bitmap, pixel, viewBox };
 };
