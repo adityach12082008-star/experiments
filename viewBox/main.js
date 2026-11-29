@@ -8,10 +8,11 @@ function setup() {
 
   let bitmap = wolverine;
   const viewBox = {
-    x: 200,
-    y: 200,
+    x: 0,
+    y: 0,
     width: 200,
     height: 200,
+    speed: 20,
   };
   const pixel = { width: 20, height: 20 };
   return { bitmap, pixel, viewBox };
@@ -22,35 +23,35 @@ function grayscale(brightness) {
     r: brightness,
     g: brightness,
     b: brightness,
-    a: 200,
+    a: 255,
   };
 }
 
-function calcPixelDim(pixel, colIndex, rowIndex) {
+function calcPixelDim(pixel, colIndex, rowIndex, position) {
   return {
-    x: pixel.width * colIndex,
-    y: pixel.width * rowIndex,
+    x: pixel.width * colIndex + position.x,
+    y: pixel.height * rowIndex + position.y,
     width: pixel.width,
     height: pixel.height,
   };
 }
 
-function drawBitmap(bitmap, pixel) {
+function drawBitmap(bitmap, pixel, position) {
   const height = bitmap.points.length;
   const width = bitmap.points[0].length;
 
-  for (let row = 0; row < height; row++)
+  for (let row = 0; row < height; row++) {
     for (let col = 0; col < width; col++) {
       const color = grayscale(bitmap.points[row][col]);
-      const pixelDim = calcPixelDim(pixel, col, row);
+      const pixelDim = calcPixelDim(pixel, col, row, position);
 
       r.DrawRectangleRec(pixelDim, color);
     }
+  }
 }
 
 function cropBitmap(bitmap, rowStart, rowEnd, colStart, colEnd) {
   let points = [];
-
   for (let i = rowStart; i < rowEnd; i++) {
     let row = [];
     for (let j = colStart; j < colEnd; j++) {
@@ -58,35 +59,46 @@ function cropBitmap(bitmap, rowStart, rowEnd, colStart, colEnd) {
     }
     points.push(row);
   }
-
   const width = points[0].length;
   const height = points.length;
   return { points, width, height };
 }
 
 function update(world) {
-  const { viewBox, pixel } = world;
+  let { bitmap, viewBox, pixel } = world;
+  const viewBoxLimit = r.GetScreenWidth();
 
-  if (r.IsKeyDown(r.KEY_RIGHT)) {
-    viewBox.x += 10;
+  if (r.IsKeyDown(r.KEY_RIGHT) && viewBox.x + viewBox.width < viewBoxLimit) {
+    viewBox.x += viewBox.speed;
   }
-  if (r.IsKeyDown(r.KEY_LEFT)) {
-    viewBox.x -= 10;
+  if (r.IsKeyDown(r.KEY_LEFT) && viewBox.x > 0) {
+    viewBox.x -= viewBox.speed;
   }
-  if (r.IsKeyDown(r.KEY_UP)) {
-    viewBox.y -= 10;
+  if (r.IsKeyDown(r.KEY_UP) && viewBox.y > 0) {
+    viewBox.y -= viewBox.speed;
   }
-  if (r.IsKeyDown(r.KEY_DOWN)) {
-    viewBox.y += 10;
+  if (r.IsKeyDown(r.KEY_DOWN) && viewBox.y + viewBox.height < viewBoxLimit) {
+    viewBox.y += viewBox.speed;
   }
+
+  const colStart = Math.floor(viewBox.x / pixel.width);
+  const colEnd = Math.floor((viewBox.x + viewBox.width) / pixel.width);
+  const rowStart = Math.floor(viewBox.y / pixel.height);
+  const rowEnd = Math.floor((viewBox.y + viewBox.height) / pixel.height);
+
+  const croppedBitmap = cropBitmap(bitmap, rowStart, rowEnd, colStart, colEnd);
+  world.croppedBitmap = croppedBitmap;
 }
 
 function draw(world) {
+  const {
+    viewBox: { x, y },
+  } = world;
   r.BeginDrawing();
   r.ClearBackground(r.BLACK);
 
   r.DrawRectangleLinesEx(world.viewBox, 2, r.RED);
-  drawBitmap(world.bitmap, world.pixel);
+  drawBitmap(world.croppedBitmap, world.pixel, { x, y });
 
   r.EndDrawing();
 }
