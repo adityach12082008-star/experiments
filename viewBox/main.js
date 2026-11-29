@@ -1,42 +1,42 @@
 const r = require("raylib");
 const { wolverine } = require("./wolverine");
 
-function setup() {
+const setup = function () {
   r.SetTraceLogLevel(r.LOG_NONE);
   r.InitWindow(600, 600, "view box");
   r.SetTargetFPS(60);
 
   let bitmap = wolverine;
+  const pixel = { size: 20, width: 20, height: 20 };
   const viewBox = {
     x: 0,
     y: 0,
     width: 200,
     height: 200,
-    speed: 20,
+    speed: pixel.size,
   };
-  const pixel = { width: 20, height: 20 };
   return { bitmap, pixel, viewBox };
-}
+};
 
-function grayscale(brightness) {
+const grayscale = function (brightness) {
   return {
     r: brightness,
     g: brightness,
     b: brightness,
     a: 255,
   };
-}
+};
 
-function calcPixelDim(pixel, colIndex, rowIndex, position) {
+const calcPixelDim = function (pixel, colIndex, rowIndex, position) {
   return {
     x: pixel.width * colIndex + position.x,
     y: pixel.height * rowIndex + position.y,
     width: pixel.width,
     height: pixel.height,
   };
-}
+};
 
-function drawBitmap(bitmap, pixel, position) {
+const drawBitmap = function (bitmap, pixel, position) {
   const height = bitmap.points.length;
   const width = bitmap.points[0].length;
 
@@ -48,9 +48,9 @@ function drawBitmap(bitmap, pixel, position) {
       r.DrawRectangleRec(pixelDim, color);
     }
   }
-}
+};
 
-function cropBitmap(bitmap, rowStart, rowEnd, colStart, colEnd) {
+const cropBitmap = function (bitmap, rowStart, rowEnd, colStart, colEnd) {
   let points = [];
   for (let i = rowStart; i < rowEnd; i++) {
     let row = [];
@@ -62,13 +62,13 @@ function cropBitmap(bitmap, rowStart, rowEnd, colStart, colEnd) {
   const width = points[0].length;
   const height = points.length;
   return { points, width, height };
-}
+};
 
-function update(world) {
+const update = function (world) {
   let { bitmap, viewBox, pixel } = world;
-  const viewBoxLimit = r.GetScreenWidth();
+  const viewBoxMaxLimit = r.GetScreenWidth();
 
-  if (r.IsKeyDown(r.KEY_RIGHT) && viewBox.x + viewBox.width < viewBoxLimit) {
+  if (r.IsKeyDown(r.KEY_RIGHT) && viewBox.x + viewBox.width < viewBoxMaxLimit) {
     viewBox.x += viewBox.speed;
   }
   if (r.IsKeyDown(r.KEY_LEFT) && viewBox.x > 0) {
@@ -77,7 +77,7 @@ function update(world) {
   if (r.IsKeyDown(r.KEY_UP) && viewBox.y > 0) {
     viewBox.y -= viewBox.speed;
   }
-  if (r.IsKeyDown(r.KEY_DOWN) && viewBox.y + viewBox.height < viewBoxLimit) {
+  if (r.IsKeyDown(r.KEY_DOWN) && viewBox.y + viewBox.height < viewBoxMaxLimit) {
     viewBox.y += viewBox.speed;
   }
 
@@ -88,9 +88,9 @@ function update(world) {
 
   const croppedBitmap = cropBitmap(bitmap, rowStart, rowEnd, colStart, colEnd);
   world.croppedBitmap = croppedBitmap;
-}
+};
 
-function draw(world) {
+const draw = function (world) {
   const {
     viewBox: { x, y },
   } = world;
@@ -101,19 +101,19 @@ function draw(world) {
   drawBitmap(world.croppedBitmap, world.pixel, { x, y });
 
   r.EndDrawing();
-}
+};
 
-function loop(world) {
+const loop = function (world) {
   while (!r.WindowShouldClose()) {
     update(world);
     draw(world);
   }
-}
+};
 
-function main() {
+const main = function () {
   const world = setup();
   loop(world);
   r.CloseWindow();
-}
+};
 
 main();

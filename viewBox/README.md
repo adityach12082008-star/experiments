@@ -24,6 +24,6 @@ draw bitmp in such a way that have to be more liverage.
 
 ~~move the ViewBox .~~
 
-Calculate crop coordinates and draw the cropped bitmap inside the ViewBox.
+~~Calculate crop coordinates and draw the cropped bitmap inside the ViewBox.~~
 
-impliment out of bounds
+~~impliment out of bounds~~
