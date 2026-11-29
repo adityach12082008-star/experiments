@@ -6,14 +6,15 @@ function setup() {
   r.InitWindow(600, 600, "view box");
   r.SetTargetFPS(60);
 
-  const bitmap = wolverine;
+  let bitmap = wolverine;
   const viewBox = {
     x: 200,
     y: 200,
     width: 200,
     height: 200,
   };
-  return { bitmap, viewBox };
+  const pixel = { width: 20, height: 20 };
+  return { bitmap, pixel, viewBox };
 }
 
 function grayscale(brightness) {
@@ -47,14 +48,45 @@ function drawBitmap(bitmap, pixel) {
     }
 }
 
-function update(world) {}
+function cropBitmap(bitmap, rowStart, rowEnd, colStart, colEnd) {
+  let points = [];
+
+  for (let i = rowStart; i < rowEnd; i++) {
+    let row = [];
+    for (let j = colStart; j < colEnd; j++) {
+      row.push(bitmap.points[i][j]);
+    }
+    points.push(row);
+  }
+
+  const width = points[0].length;
+  const height = points.length;
+  return { points, width, height };
+}
+
+function update(world) {
+  const { viewBox, pixel } = world;
+
+  if (r.IsKeyDown(r.KEY_RIGHT)) {
+    viewBox.x += 10;
+  }
+  if (r.IsKeyDown(r.KEY_LEFT)) {
+    viewBox.x -= 10;
+  }
+  if (r.IsKeyDown(r.KEY_UP)) {
+    viewBox.y -= 10;
+  }
+  if (r.IsKeyDown(r.KEY_DOWN)) {
+    viewBox.y += 10;
+  }
+}
 
 function draw(world) {
   r.BeginDrawing();
   r.ClearBackground(r.BLACK);
 
   r.DrawRectangleLinesEx(world.viewBox, 2, r.RED);
-  drawBitmap(world.bitmap, { width: 20, height: 20 });
+  drawBitmap(world.bitmap, world.pixel);
 
   r.EndDrawing();
 }

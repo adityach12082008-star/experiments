@@ -22,4 +22,6 @@ draw bitmp in such a way that have to be more liverage.
 
 ~~Initialize and draw ViewBox and create a rectangle using DrawRectangleLinesEx().~~
 
+~~move the ViewBox .~~
+
 Calculate crop coordinates and draw the cropped bitmap inside the ViewBox.
