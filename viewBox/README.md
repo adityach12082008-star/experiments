@@ -14,10 +14,10 @@ organise setup.
 ~~STEP-3 :~~
 initialise raylib.
 
-STEP-4 :
+~~STEP-4 :~~
 import bitmap.
 
-STEP-5 :
+~~STEP-5 :~~
 draw bitmp.
 
 STEP-6 :
