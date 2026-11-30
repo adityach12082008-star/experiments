@@ -6,8 +6,8 @@ const setup = function () {
   r.InitWindow(600, 600, "view box");
   r.SetTargetFPS(60);
 
-  let bitmap = wolverine;
-  let croppedBitmap = {};
+  const bitmap = wolverine;
+  const croppedBitmap = {};
   const pixel = { width: 20, height: 20 };
   const viewBox = {
     x: 0,
@@ -53,8 +53,10 @@ const drawBitmap = function (bitmap, pixel, position) {
 
 const cropBitmap = function (bitmap, rowStart, rowEnd, colStart, colEnd) {
   let points = [];
+
   for (let i = rowStart; i < rowEnd; i++) {
     let row = [];
+
     for (let j = colStart; j < colEnd; j++) {
       row.push(bitmap.points[i][j]);
     }
@@ -68,7 +70,7 @@ const cropBitmap = function (bitmap, rowStart, rowEnd, colStart, colEnd) {
 };
 
 const update = function (world) {
-  let { bitmap, viewBox, pixel } = world;
+  const { bitmap, viewBox, pixel } = world;
   const viewBoxMaxLimit = r.GetScreenWidth();
 
   if (r.IsKeyDown(r.KEY_RIGHT) && viewBox.x + viewBox.width < viewBoxMaxLimit) {

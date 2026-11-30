@@ -18,7 +18,7 @@ initialise raylib.
 import bitmap.
 
 ~~STEP-5 :~~
-draw bitmp in such a way that have to be more liverage.
+Update the bitmap drawing function to support viewport-based rendering.
 
 ~~Initialize and draw ViewBox and create a rectangle using DrawRectangleLinesEx().~~
 
