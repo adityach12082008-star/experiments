@@ -1,20 +1,20 @@
 const r = require("raylib");
-const { aditya } = require("./aditya.js");
+const { wolverine } = require("./wolverine.js");
 
 const setup = function () {
   r.SetTraceLogLevel(r.LOG_NONE);
   r.InitWindow(600, 600, "view box");
   r.SetTargetFPS(60);
 
-  const pixel = { size: 1 };
-  const bitmap = aditya;
+  const pixel = { size: 20 };
+  const bitmap = wolverine;
   const croppedBitmap = {};
   const viewBox = {
     x: 0,
     y: 0,
     width: 200,
     height: 200,
-    speed: 10,
+    speed: 20,
   };
 
   return { bitmap, pixel, viewBox, croppedBitmap };
@@ -74,30 +74,20 @@ const update = function (world) {
   const { bitmap, viewBox, pixel } = world;
   const viewBoxMaxLimit = r.GetScreenWidth();
 
-  switch (true) {
-    case r.IsKeyDown(r.KEY_RIGHT):
-      if (viewBox.x + viewBox.width < viewBoxMaxLimit) {
-        viewBox.x += viewBox.speed;
-      }
-      break;
+  if (r.IsKeyDown(r.KEY_RIGHT) && viewBox.x + viewBox.width < viewBoxMaxLimit) {
+    viewBox.x += viewBox.speed;
+  }
 
-    case r.IsKeyDown(r.KEY_LEFT):
-      if (viewBox.x > 0) {
-        viewBox.x -= viewBox.speed;
-      }
-      break;
+  if (r.IsKeyDown(r.KEY_LEFT) && viewBox.x > 0) {
+    viewBox.x -= viewBox.speed;
+  }
 
-    case r.IsKeyDown(r.KEY_UP):
-      if (viewBox.y > 0) {
-        viewBox.y -= viewBox.speed;
-      }
-      break;
+  if (r.IsKeyDown(r.KEY_UP) && viewBox.y > 0) {
+    viewBox.y -= viewBox.speed;
+  }
 
-    case r.IsKeyDown(r.KEY_DOWN):
-      if (viewBox.y + viewBox.height < viewBoxMaxLimit) {
-        viewBox.y += viewBox.speed;
-      }
-      break;
+  if (r.IsKeyDown(r.KEY_DOWN) && viewBox.y + viewBox.height < viewBoxMaxLimit) {
+    viewBox.y += viewBox.speed;
   }
 
   const colStart = Math.floor(viewBox.x / pixel.size);
@@ -134,3 +124,11 @@ const main = function () {
 };
 
 main();
+function isOutOfBounds(viewBox, viewBoxMaxLimit) {
+  return (
+    viewBox.x + viewBox.width < viewBoxMaxLimit &&
+    viewBox.x > 0 &&
+    viewBox.y > 0 &&
+    viewBox.y + viewBox.height < viewBoxMaxLimit
+  );
+}
