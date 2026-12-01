@@ -1,21 +1,22 @@
 const r = require("raylib");
-const { wolverine } = require("./wolverine.js");
+const { aditya } = require("./aditya.js");
 
 const setup = function () {
   r.SetTraceLogLevel(r.LOG_NONE);
   r.InitWindow(600, 600, "view box");
   r.SetTargetFPS(60);
 
-  const bitmap = wolverine;
+  const pixel = { size: 1 };
+  const bitmap = aditya;
   const croppedBitmap = {};
-  const pixel = { width: 20, height: 20 };
   const viewBox = {
     x: 0,
     y: 0,
     width: 200,
     height: 200,
-    speed: 20,
+    speed: 10,
   };
+
   return { bitmap, pixel, viewBox, croppedBitmap };
 };
 
@@ -30,10 +31,10 @@ const grayscale = function (brightness) {
 
 const calcPixelDim = function (pixel, colIndex, rowIndex, position) {
   return {
-    x: pixel.width * colIndex + position.x,
-    y: pixel.height * rowIndex + position.y,
-    width: pixel.width,
-    height: pixel.height,
+    x: pixel.size * colIndex + position.x,
+    y: pixel.size * rowIndex + position.y,
+    width: pixel.size,
+    height: pixel.size,
   };
 };
 
@@ -73,23 +74,36 @@ const update = function (world) {
   const { bitmap, viewBox, pixel } = world;
   const viewBoxMaxLimit = r.GetScreenWidth();
 
-  if (r.IsKeyDown(r.KEY_RIGHT) && viewBox.x + viewBox.width < viewBoxMaxLimit) {
-    viewBox.x += viewBox.speed;
-  }
-  if (r.IsKeyDown(r.KEY_LEFT) && viewBox.x > 0) {
-    viewBox.x -= viewBox.speed;
-  }
-  if (r.IsKeyDown(r.KEY_UP) && viewBox.y > 0) {
-    viewBox.y -= viewBox.speed;
-  }
-  if (r.IsKeyDown(r.KEY_DOWN) && viewBox.y + viewBox.height < viewBoxMaxLimit) {
-    viewBox.y += viewBox.speed;
+  switch (true) {
+    case r.IsKeyDown(r.KEY_RIGHT):
+      if (viewBox.x + viewBox.width < viewBoxMaxLimit) {
+        viewBox.x += viewBox.speed;
+      }
+      break;
+
+    case r.IsKeyDown(r.KEY_LEFT):
+      if (viewBox.x > 0) {
+        viewBox.x -= viewBox.speed;
+      }
+      break;
+
+    case r.IsKeyDown(r.KEY_UP):
+      if (viewBox.y > 0) {
+        viewBox.y -= viewBox.speed;
+      }
+      break;
+
+    case r.IsKeyDown(r.KEY_DOWN):
+      if (viewBox.y + viewBox.height < viewBoxMaxLimit) {
+        viewBox.y += viewBox.speed;
+      }
+      break;
   }
 
-  const colStart = Math.floor(viewBox.x / pixel.width);
-  const colEnd = Math.floor((viewBox.x + viewBox.width) / pixel.width);
-  const rowStart = Math.floor(viewBox.y / pixel.height);
-  const rowEnd = Math.floor((viewBox.y + viewBox.height) / pixel.height);
+  const colStart = Math.floor(viewBox.x / pixel.size);
+  const colEnd = Math.floor((viewBox.x + viewBox.width) / pixel.size);
+  const rowStart = Math.floor(viewBox.y / pixel.size);
+  const rowEnd = Math.floor((viewBox.y + viewBox.height) / pixel.size);
 
   world.croppedBitmap = cropBitmap(bitmap, rowStart, rowEnd, colStart, colEnd);
 };
