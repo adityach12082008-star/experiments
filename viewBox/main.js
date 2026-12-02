@@ -1,7 +1,7 @@
 const r = require("raylib");
 const { wolverine } = require("./wolverine.js");
 
-const setup = function () {
+const setup = () => {
   r.SetTraceLogLevel(r.LOG_NONE);
   r.InitWindow(600, 600, "view box");
   r.SetTargetFPS(60);
@@ -20,7 +20,7 @@ const setup = function () {
   return { bitmap, pixel, viewBox, croppedBitmap };
 };
 
-const grayscale = function (brightness) {
+const grayscale = (brightness) => {
   return {
     r: brightness,
     g: brightness,
@@ -29,7 +29,7 @@ const grayscale = function (brightness) {
   };
 };
 
-const calcPixelDim = function (pixel, colIndex, rowIndex, position) {
+const calcPixelDim = (pixel, colIndex, rowIndex, position) => {
   return {
     x: pixel.size * colIndex + position.x,
     y: pixel.size * rowIndex + position.y,
@@ -38,7 +38,7 @@ const calcPixelDim = function (pixel, colIndex, rowIndex, position) {
   };
 };
 
-const drawBitmap = function (bitmap, pixel, position) {
+const drawBitmap = (bitmap, pixel, position) => {
   const height = bitmap.points.length;
   const width = bitmap.points[0].length;
 
@@ -52,7 +52,7 @@ const drawBitmap = function (bitmap, pixel, position) {
   }
 };
 
-const cropBitmap = function (bitmap, rowStart, rowEnd, colStart, colEnd) {
+const cropBitmap = (bitmap, rowStart, rowEnd, colStart, colEnd) => {
   let points = [];
 
   for (let i = rowStart; i < rowEnd; i++) {
@@ -70,7 +70,7 @@ const cropBitmap = function (bitmap, rowStart, rowEnd, colStart, colEnd) {
   return { points, width, height };
 };
 
-const update = function (world) {
+const update = (world) => {
   const { bitmap, viewBox, pixel } = world;
   const viewBoxMaxLimit = r.GetScreenWidth();
 
@@ -98,7 +98,7 @@ const update = function (world) {
   world.croppedBitmap = cropBitmap(bitmap, rowStart, rowEnd, colStart, colEnd);
 };
 
-const draw = function (world) {
+const draw = (world) => {
   const {
     viewBox: { x, y },
   } = world;
@@ -110,25 +110,17 @@ const draw = function (world) {
   r.EndDrawing();
 };
 
-const loop = function (world) {
+const loop = (world) => {
   while (!r.WindowShouldClose()) {
     update(world);
     draw(world);
   }
 };
 
-const main = function () {
+const main = () => {
   const world = setup();
   loop(world);
   r.CloseWindow();
 };
 
 main();
-function isOutOfBounds(viewBox, viewBoxMaxLimit) {
-  return (
-    viewBox.x + viewBox.width < viewBoxMaxLimit &&
-    viewBox.x > 0 &&
-    viewBox.y > 0 &&
-    viewBox.y + viewBox.height < viewBoxMaxLimit
-  );
-}
