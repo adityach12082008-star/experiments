@@ -2,10 +2,10 @@ const r = require("raylib");
 
 function setup() {
   r.SetTraceLogLevel(r.LOG_NONE);
-  r.InitWindow(1000, 1000, "scarfy");
+  r.InitWindow(800, 800, "scarfy");
   r.SetTargetFPS(60);
 
-  const t = r.LoadRenderTexture(1000, 600);
+  const t = r.LoadRenderTexture(600, 600);
   const scarfy = r.LoadTexture("./scarfy.png");
 
   r.BeginTextureMode(t);
@@ -15,7 +15,8 @@ function setup() {
 
   r.EndTextureMode();
 
-  return { t, scarfy };
+  const scarfyWidth = scarfy.width / 6;
+  return { t, scarfy, scarfyWidth };
 }
 
 function update(world) {}
@@ -29,10 +30,10 @@ function draw(world) {
     {
       x: 0,
       y: 0,
-      width: world.t.texture.width,
+      width: world.scarfyWidth + 40,
       height: -world.t.texture.height,
     },
-    { x: 0, y: 300 },
+    { x: 100, y: 300 },
     r.WHITE,
   );
 
@@ -50,8 +51,6 @@ function main() {
   const world = setup();
   loop(world);
 
-  r.UnloadTexture(world.scarfy);
-  r.UnloadRenderTexture(world.t);
   r.CloseWindow();
 }
 
