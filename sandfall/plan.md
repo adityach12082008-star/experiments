@@ -10,15 +10,13 @@
 
 ~~- Calculate the rows and columns.~~
 
-- Mark a cell as occupied to test the render logic.
+**3. MARK CELL FOR TESTING**
 
-**3. DRAW GRID**
-
-- Render the cells which are marked as occupied.
+~~- Mark a cell as occupied to test the render logic.~~
 
 **4. CREATE ONE SAND_PARTICLE**
 
-- Place a particle in the grid and display it.
+~~- Place a particle in the grid and display it.~~
 
 **5. MAKE IT FALL**
 
@@ -26,7 +24,7 @@
 
 **6. ADD FALLING SPEED**
 
-- Control how many cells it moves vertically.
+- calculate and add speed.
 
 **7. HANDLE BOUNDARIES**
 
