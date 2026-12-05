@@ -1,14 +1,14 @@
 # SANDFALL - IMPLEMENTATION PLAN
 
-**1. CREATE THE WINDOW**
+~~**1. CREATE THE WINDOW**~~
 
-- Initialize Raylib and set screen dimensions.
+~~- Initialize Raylib and set screen dimensions.~~
 
 **2. CREATE THE GRID**
 
-- Calculate the rows and columns.
+~~- Initialize the 2D array using Array.from().~~
 
-- Initialize the 2D array using Array.from().
+~~- Calculate the rows and columns.~~
 
 - Mark a cell as occupied to test the render logic.
 

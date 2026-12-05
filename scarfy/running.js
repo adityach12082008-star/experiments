@@ -9,7 +9,7 @@ function setup() {
   const scarfy = r.LoadTexture("./scarfy.png");
 
   r.BeginTextureMode(t);
-  r.ClearBackground(r.BLACK);
+  r.ClearBackground(r.WHITE);
 
   r.DrawTexture(scarfy, 0, 0, r.RAYWHITE);
 
@@ -23,7 +23,7 @@ function update(world) {}
 
 function draw(world) {
   r.BeginDrawing();
-  r.ClearBackground(r.BLACK);
+  r.ClearBackground(r.WHITE);
 
   r.DrawTextureRec(
     world.t.texture,
