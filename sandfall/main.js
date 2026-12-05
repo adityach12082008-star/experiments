@@ -11,8 +11,21 @@ const setup = () => {
   r.InitWindow(SCREEN.WIDTH, SCREEN.HEIGHT, "sandbox");
   r.SetTargetFPS(SCREEN.FPS);
 
-  return {};
+  const cellSize = 5;
+
+  const grid = {
+    width: SCREEN.WIDTH / cellSize,
+    height: SCREEN.HEIGHT / cellSize,
+    points: [],
+  };
+
+  grid.points = Array.from({ length: grid.height }, () =>
+    Array.from({ length: grid.width }, () => 0),
+  );
+
+  return { grid };
 };
+
 const update = (world) => {};
 
 const draw = (world) => {
@@ -29,7 +42,6 @@ const loop = (world) => {
     update(world);
     draw(world);
   }
-  ``;
 };
 
 const main = () => {
