@@ -11,7 +11,7 @@ const setup = () => {
   r.InitWindow(SCREEN.WIDTH, SCREEN.HEIGHT, "sandbox");
   r.SetTargetFPS(SCREEN.FPS);
 
-  const cellSize = 5;
+  const cellSize = 6;
 
   const grid = {
     width: SCREEN.WIDTH / cellSize,
@@ -23,16 +23,48 @@ const setup = () => {
     Array.from({ length: grid.width }, () => 0),
   );
 
-  return { grid };
+  grid.points[1][1] = 1;
+  grid.points[10][30] = 1;
+  grid.points[10][50] = 1;
+
+  return { grid, cellSize };
+};
+
+const calcCellDimension = (cellSize, colIndex, rowIndex) => {
+  return {
+    x: cellSize * colIndex,
+    y: cellSize * rowIndex,
+    width: cellSize,
+    height: cellSize,
+  };
+};
+
+const isCellOccupied = (points, row, col) => {
+  return points[row][col] === 1;
+};
+
+const drawCells = (points, width, height, cellSize) => {
+  for (let row = 0; row < height; row++)
+    for (let col = 0; col < width; col++) {
+      if (isCellOccupied(points, row, col)) {
+        const cellDimension = calcCellDimension(cellSize, col, row);
+        r.DrawRectangleRec(cellDimension, r.GOLD);
+      }
+    }
 };
 
 const update = (world) => {};
 
 const draw = (world) => {
+  const {
+    grid: { points, width, height },
+    cellSize,
+  } = world;
+
   r.BeginDrawing();
   r.ClearBackground(r.BLACK);
 
-  r.DrawRectangle(100, 100, 100, 100, r.WHITE);
+  drawCells(points, width, height, cellSize);
 
   r.EndDrawing();
 };
