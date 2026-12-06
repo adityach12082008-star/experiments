@@ -87,3 +87,28 @@ I wrote `height - 2` because we should update it from bottom to top,
 - our valid indexes are 0 - 99 and cell moves 1 by 1
 - A sandParticle at row 98 can move to row 99. after 99 to 100 which is invalid.
 - So, we start processing from 98 because, sand particle at row 98 can move to 99, and cell at row 99 cannot move because we never process it 😉.
+
+## ADD SPEED TO IT
+
+AT STEP - 6
+
+```js
+for (let row = height - 1; row >= 0; row--)
+  for (let col = 0; col < width; col++) {
+    if (isCellOccupied(points, row, col)) {
+      let targetRow = findTargetRow(points, speed, height, row, col);
+
+      moveCell(points, row, targetRow, col);
+    }
+  }
+```
+
+- Here speed represents that, number of cells that moves per frame, So,we have to check for validity \
+  -- Example :- \
+   If speed = 3,
+  we have to check the next 3 cells before moving it.
+
+- `findTargetRow()` This function checks the space below a cell and finds how far it can move down within it's specified cells. It stops when it finds another cell or reaches the bottom of the grid.
+
+- here I changed to `heighht - 1`, because...findTargetRow() already checks whether the next row goes outside the grid before accessing it.
+- so that we can safely start updating from 99th row.
