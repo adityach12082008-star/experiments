@@ -33,7 +33,7 @@
 
 **8. ADD MOUSE INTERACTION**
 
-- Hold the mouse button to create particles.
+~~- Hold the mouse button to create particles.~~
 
 **9. ADD DIAGONAL MOVEMENT**
 
