@@ -23,13 +23,16 @@ const setup = () => {
     Array.from({ length: grid.width }, () => 0),
   );
 
-  grid.points[0][1] = 1;
-  grid.points[1][1] = 1;
-  grid.points[2][1] = 1;
-  grid.points[10][30] = 1;
-  grid.points[10][50] = 1;
-
   return { grid, cellSize, speed };
+};
+
+const createSand = (points, mouse, cellSize) => {
+  const col = Math.floor(mouse.x / cellSize);
+  const row = Math.floor(mouse.y / cellSize);
+
+  if (points[row][col] === 0) {
+    points[row][col] = 1;
+  }
 };
 
 const calcCellDimension = (cellSize, colIndex, rowIndex) => {
@@ -77,7 +80,13 @@ const update = (world) => {
   const {
     grid: { points, width, height },
     speed,
+    cellSize,
   } = world;
+
+  if (r.IsMouseButtonDown(r.MOUSE_BUTTON_LEFT)) {
+    const mouse = r.GetMousePosition();
+    createSand(points, mouse, cellSize);
+  }
 
   for (let row = height - 1; row >= 0; row--)
     for (let col = 0; col < width; col++) {
