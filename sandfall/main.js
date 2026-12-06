@@ -12,7 +12,7 @@ const setup = () => {
   r.SetTargetFPS(SCREEN.FPS);
 
   const cellSize = 6;
-
+  const speed = 1;
   const grid = {
     width: SCREEN.WIDTH / cellSize,
     height: SCREEN.HEIGHT / cellSize,
@@ -29,7 +29,7 @@ const setup = () => {
   grid.points[10][30] = 1;
   grid.points[10][50] = 1;
 
-  return { grid, cellSize };
+  return { grid, cellSize, speed };
 };
 
 const calcCellDimension = (cellSize, colIndex, rowIndex) => {
@@ -55,20 +55,36 @@ const drawCells = (points, width, height, cellSize) => {
     }
 };
 
-const moveCell = (points, row, col) => {
+const moveCell = (points, row, targetRow, col) => {
   points[row][col] = 0;
-  points[row + 1][col] = 1;
+  points[targetRow][col] = 1;
+};
+
+const findTargetRow = (points, speed, height, row, col) => {
+  let targetRow = row;
+
+  for (let step = 1; step <= speed; step++) {
+    let nextRow = row + step;
+
+    if (nextRow >= height || isCellOccupied(points, nextRow, col)) break;
+
+    targetRow = nextRow;
+  }
+  return targetRow;
 };
 
 const update = (world) => {
   const {
     grid: { points, width, height },
+    speed,
   } = world;
 
-  for (let row = height - 2; row >= 0; row--)
+  for (let row = height - 1; row >= 0; row--)
     for (let col = 0; col < width; col++) {
       if (isCellOccupied(points, row, col)) {
-        moveCell(points, row, col);
+        let targetRow = findTargetRow(points, speed, height, row, col);
+
+        moveCell(points, row, targetRow, col);
       }
     }
 };
