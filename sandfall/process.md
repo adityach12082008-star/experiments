@@ -54,7 +54,7 @@ const drawCells = (points, width, height, cellSize) => {
 };
 ```
 
-- I used isCell occupied function because It is more readable when we are reading conditions we can understand easily !
+- I used isCellOccupied function because It is more readable when we are reading conditions we can understand easily !
 
 - calcCellDimension -> because , I weil give some data like cellSize,col,row .It'll calculate based on this data and return it.
 
@@ -111,7 +111,7 @@ for (let row = height - 1; row >= 0; row--)
 - `findTargetRow()` This function checks the space below a cell and finds how far it can move down within it's specified cells. It stops when it finds another cell or reaches the bottom of the grid.
 
 - here I changed to `heighht - 1`, because...findTargetRow() already checks whether the next row goes outside the grid before accessing it.
-- So, we can safely start updating from 99th row.
+- So,that we can safely start updating from 99th row.
 
 ## Added MouseEvent and generating sand
 
@@ -126,3 +126,21 @@ THIS IS INSIDE UPDATE
 ```
 
 - I wrote like this because ,I'm explicitly saying that , sandShould only create when the mouse was pressed.
+
+## moving cells diagonally
+
+```js
+const moveCellDiagonally = (points, row, col) => {
+  const direction = r.GetRandomValue(0, 1) === 0 ? -1 : 1;
+  const nextCol = col + direction;
+  const nextRow = row + 1;
+
+  if (isInBounds(points, nextRow, nextCol) && points[nextRow][nextCol] === 0) {
+    points[row][col] = 0;
+    points[nextRow][nextCol] = 1;
+  }
+};
+```
+
+- i am choosing the direction randomly ,-1 represents left side ,1 represents rightside
+- and renamed moveCellVertically for vertical function.
