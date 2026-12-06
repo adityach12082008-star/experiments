@@ -29,7 +29,7 @@
 
 **7. HANDLE BOUNDARIES**
 
-- Prevent particles from moving outside the grid.
+~~- Prevent particles from moving outside the grid.~~
 
 **8. ADD MOUSE INTERACTION**
 
@@ -37,7 +37,7 @@
 
 **9. ADD DIAGONAL MOVEMENT**
 
-- Randomly try left or right when blocked below.
+~~- Randomly try left or right when blocked below.~~
 
 ```
 Generate a random diagonal movement using a random value between 0 and 1.
