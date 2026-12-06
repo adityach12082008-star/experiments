@@ -111,4 +111,18 @@ for (let row = height - 1; row >= 0; row--)
 - `findTargetRow()` This function checks the space below a cell and finds how far it can move down within it's specified cells. It stops when it finds another cell or reaches the bottom of the grid.
 
 - here I changed to `heighht - 1`, because...findTargetRow() already checks whether the next row goes outside the grid before accessing it.
-- so that we can safely start updating from 99th row.
+- So, we can safely start updating from 99th row.
+
+## Added MouseEvent and generating sand
+
+```js
+THIS IS INSIDE UPDATE
+
+  if (r.IsMouseButtonDown(r.MOUSE_BUTTON_LEFT)) {
+    const mouse = r.GetMousePosition();
+    createSand(points, mouse, cellSize);
+  }
+
+```
+
+- I wrote like this because ,I'm explicitly saying that , sandShould only create when the mouse was pressed.
