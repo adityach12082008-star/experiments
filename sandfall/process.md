@@ -57,3 +57,33 @@ const drawCells = (points, width, height, cellSize) => {
 - I used isCell occupied function because It is more readable when we are reading conditions we can understand easily !
 
 - calcCellDimension -> because , I weil give some data like cellSize,col,row .It'll calculate based on this data and return it.
+
+## MOVING THE CELL
+
+AT STEP - 5
+
+```js
+for (let row = height - 2; row >= 0; row--)
+  for (let col = 0; col < width; col++) {
+    if (isCellOccupied(points, row, col)) {
+      moveCell(points, row, col);
+    }
+  }
+```
+
+- I wrote moveCell inside for ,below if ,because....
+  we should move the cells which were occupied.
+
+- I wrote a seperate 2 line function -->`moveCell()` because ,it's responsibility is only to make it move.
+
+**MAIN POINT**
+
+```js
+for (let row = height - 2; row >= 0; row--)
+```
+
+I wrote `height - 2` because we should update it from bottom to top,
+
+- our valid indexes are 0 - 99 and cell moves 1 by 1
+- A sandParticle at row 98 can move to row 99. after 99 to 100 which is invalid.
+- So, we start processing from 98 because, sand particle at row 98 can move to 99, and cell at row 99 cannot move because we never process it 😉.
