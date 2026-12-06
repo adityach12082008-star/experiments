@@ -44,13 +44,13 @@ const moveCellDiagonally = (cells, row, col) => {
   }
 };
 
-const findTargetRow = (cells, speed, height, row, col) => {
+const findTargetRow = (cells, speed, row, col) => {
   let targetRow = row;
 
   for (let step = 1; step <= speed; step++) {
     let nextRow = row + step;
 
-    if (nextRow >= height || isCellOccupied(cells, nextRow, col)) {
+    if (nextRow >= cells.length || isCellOccupied(cells, nextRow, col)) {
       break;
     }
 
@@ -59,11 +59,11 @@ const findTargetRow = (cells, speed, height, row, col) => {
   return targetRow;
 };
 
-const update = ({ height, width, cells }, speed) => {
-  for (let row = height - 1; row >= 0; row--)
-    for (let col = width - 1; col >= 0; col--) {
+const update = (cells, speed) => {
+  for (let row = cells.length - 1; row >= 0; row--)
+    for (let col = cells[row].length - 1; col >= 0; col--) {
       if (isCellOccupied(cells, row, col)) {
-        let targetRow = findTargetRow(cells, speed, height, row, col);
+        let targetRow = findTargetRow(cells, speed, row, col);
 
         if (targetRow > row) {
           moveCellVertically(cells, row, targetRow, col);

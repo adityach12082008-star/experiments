@@ -46,12 +46,10 @@ const update = (world) => {
 
   if (r.IsMouseButtonDown(r.MOUSE_BUTTON_LEFT)) {
     const mouse = r.GetMousePosition();
-    if (mouse.y >= 0 && mouse.y < grid.height * cellSize) {
-      createSand(grid, mouse, cellSize);
-    }
+    createSand(grid, mouse, cellSize);
   }
 
-  cells.update(grid, speed);
+  cells.update(grid.cells, speed);
 };
 
 const draw = (world) => {
