@@ -23,7 +23,9 @@ const setup = () => {
     Array.from({ length: grid.width }, () => 0),
   );
 
+  grid.points[0][1] = 1;
   grid.points[1][1] = 1;
+  grid.points[2][1] = 1;
   grid.points[10][30] = 1;
   grid.points[10][50] = 1;
 
@@ -53,7 +55,23 @@ const drawCells = (points, width, height, cellSize) => {
     }
 };
 
-const update = (world) => {};
+const moveCell = (points, row, col) => {
+  points[row][col] = 0;
+  points[row + 1][col] = 1;
+};
+
+const update = (world) => {
+  const {
+    grid: { points, width, height },
+  } = world;
+
+  for (let row = height - 2; row >= 0; row--)
+    for (let col = 0; col < width; col++) {
+      if (isCellOccupied(points, row, col)) {
+        moveCell(points, row, col);
+      }
+    }
+};
 
 const draw = (world) => {
   const {
