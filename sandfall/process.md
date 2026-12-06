@@ -10,15 +10,13 @@
 const grid = {
   width: SCREEN.WIDTH / cellSize,
   height: SCREEN.HEIGHT / cellSize,
-  points: [],
+  cells: [],
 };
 
-grid.points = Array.from({ length: grid.height }, () =>
-  Array.from({ length: grid.width }, () => 0),
-);
+grid.cells = Array.from({ length: grid.height }, () => Array.from({ length: grid.width }, () => 0));
 ```
 
-- By writing `points : []`, inside the grid object,I'm explicitly saying that ..points are the part of my grid structure.
+- By writing `cells : []`, inside the grid object,I'm explicitly saying that ..cells are the part of my grid structure.
 
 - I didn't use the `Array.from()` outside the object , because it is complex operation ,
   compare ....width: SCREEN.WIDTH / cellSize --> this is simpler that Array.from () .
@@ -39,14 +37,14 @@ const calcCellDimension = (cellSize, colIndex, rowIndex) => {
   };
 };
 
-const isCellOccupied = (points, row, col) => {
-  return points[row][col] === 1;
+const isCellOccupied = (cells, row, col) => {
+  return cells[row][col] === 1;
 };
 
-const drawCells = (points, width, height, cellSize) => {
+const drawCells = (cells, width, height, cellSize) => {
   for (let row = 0; row < height; row++)
     for (let col = 0; col < width; col++) {
-      if (isCellOccupied(points, row, col)) {
+      if (isCellOccupied(cells, row, col)) {
         const cellDimension = getCellDimension(cellSize, col, row);
         r.DrawRectangleRec(cellDimension, r.GOLD);
       }
@@ -65,8 +63,8 @@ AT STEP - 5
 ```js
 for (let row = height - 2; row >= 0; row--)
   for (let col = 0; col < width; col++) {
-    if (isCellOccupied(points, row, col)) {
-      moveCell(points, row, col);
+    if (isCellOccupied(cells, row, col)) {
+      moveCell(cells, row, col);
     }
   }
 ```
@@ -95,10 +93,10 @@ AT STEP - 6
 ```js
 for (let row = height - 1; row >= 0; row--)
   for (let col = 0; col < width; col++) {
-    if (isCellOccupied(points, row, col)) {
-      let targetRow = findTargetRow(points, speed, height, row, col);
+    if (isCellOccupied(cells, row, col)) {
+      let targetRow = findTargetRow(cells, speed, height, row, col);
 
-      moveCell(points, row, targetRow, col);
+      moveCell(cells, row, targetRow, col);
     }
   }
 ```
@@ -120,7 +118,7 @@ THIS IS INSIDE UPDATE
 
   if (r.IsMouseButtonDown(r.MOUSE_BUTTON_LEFT)) {
     const mouse = r.GetMousePosition();
-    createSand(points, mouse, cellSize);
+    createSand(cells, mouse, cellSize);
   }
 
 ```
@@ -130,14 +128,14 @@ THIS IS INSIDE UPDATE
 ## moving cells diagonally
 
 ```js
-const moveCellDiagonally = (points, row, col) => {
+const moveCellDiagonally = (cells, row, col) => {
   const direction = r.GetRandomValue(0, 1) === 0 ? -1 : 1;
   const nextCol = col + direction;
   const nextRow = row + 1;
 
-  if (isInBounds(points, nextRow, nextCol) && points[nextRow][nextCol] === 0) {
-    points[row][col] = 0;
-    points[nextRow][nextCol] = 1;
+  if (isInBounds(cells, nextRow, nextCol) && cells[nextRow][nextCol] === 0) {
+    cells[row][col] = 0;
+    cells[nextRow][nextCol] = 1;
   }
 };
 ```
