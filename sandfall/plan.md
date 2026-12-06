@@ -20,11 +20,12 @@
 
 **5. MAKE IT FALL**
 
-- Move the particle downward through empty cells.
+~~- Update all particles from bottom to top.~~
+~~- Move the particle downward through empty cells.~~
 
 **6. ADD FALLING SPEED**
 
-- calculate and add speed.
+~~- calculate and add speed.~~
 
 **7. HANDLE BOUNDARIES**
 
@@ -34,11 +35,7 @@
 
 - Hold the mouse button to create particles.
 
-**9. SUPPORT MULTIPLE PARTICLES**
-
-- Update all particles from bottom to top.
-
-**10. ADD DIAGONAL MOVEMENT**
+**9. ADD DIAGONAL MOVEMENT**
 
 - Randomly try left or right when blocked below.
 
