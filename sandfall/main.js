@@ -13,6 +13,8 @@ const setup = () => {
 
   const cellSize = 6;
   const speed = 1;
+  const sandColor = { r: 230, g: 194, b: 136, a: 255 };
+
   const grid = {
     width: SCREEN.WIDTH / cellSize,
     height: SCREEN.HEIGHT / cellSize,
@@ -23,7 +25,7 @@ const setup = () => {
     Array.from({ length: grid.width }, () => 0),
   );
 
-  return { grid, cellSize, speed };
+  return { grid, cellSize, speed, sandColor };
 };
 
 const createSand = (points, mouse, cellSize) => {
@@ -48,12 +50,12 @@ const isCellOccupied = (points, row, col) => {
   return points[row][col] === 1;
 };
 
-const drawCells = (points, width, height, cellSize) => {
+const drawCells = (points, width, height, cellSize, color) => {
   for (let row = 0; row < height; row++)
     for (let col = 0; col < width; col++) {
       if (isCellOccupied(points, row, col)) {
         const cellDimension = calcCellDimension(cellSize, col, row);
-        r.DrawRectangleRec(cellDimension, r.GOLD);
+        r.DrawRectangleRec(cellDimension, color);
       }
     }
 };
@@ -93,7 +95,7 @@ const update = (world) => {
       if (isCellOccupied(points, row, col)) {
         let targetRow = findTargetRow(points, speed, height, row, col);
 
-        moveCell(points, row, targetRow, col);
+        moveCellDownward(points, row, targetRow, col);
       }
     }
 };
@@ -102,12 +104,13 @@ const draw = (world) => {
   const {
     grid: { points, width, height },
     cellSize,
+    sandColor,
   } = world;
 
   r.BeginDrawing();
   r.ClearBackground(r.BLACK);
 
-  drawCells(points, width, height, cellSize);
+  drawCells(points, width, height, cellSize, sandColor);
 
   r.EndDrawing();
 };
