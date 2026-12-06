@@ -8,32 +8,35 @@ const setup = () => {
   };
 
   r.SetTraceLogLevel(r.LOG_NONE);
-  r.InitWindow(SCREEN.WIDTH, SCREEN.HEIGHT, "sandbox");
+  r.InitWindow(SCREEN.WIDTH, SCREEN.HEIGHT, "sand fall");
   r.SetTargetFPS(SCREEN.FPS);
 
   const cellSize = 6;
   const speed = 1;
   const sandColor = { r: 230, g: 194, b: 136, a: 255 };
+  const bgColor = { r: 32, g: 37, b: 43, a: 255 };
 
   const grid = {
     width: SCREEN.WIDTH / cellSize,
     height: SCREEN.HEIGHT / cellSize,
-    points: [],
+    cells: [],
   };
 
-  grid.points = Array.from({ length: grid.height }, () =>
+  grid.cells = Array.from({ length: grid.height }, () =>
     Array.from({ length: grid.width }, () => 0),
   );
 
-  return { grid, cellSize, speed, sandColor };
+  return { grid, cellSize, speed, sandColor, bgColor };
 };
 
-const createSand = (points, mouse, cellSize) => {
+const createSand = ({ cells }, mouse, cellSize) => {
   const col = Math.floor(mouse.x / cellSize);
   const row = Math.floor(mouse.y / cellSize);
 
-  if (points[row][col] === 0) {
-    points[row][col] = 1;
+  if (!cells[row] || cells[row][col] === undefined) return;
+
+  if (cells[row][col] === 0) {
+    cells[row][col] = 1;
   }
 };
 
@@ -46,71 +49,92 @@ const calcCellDimension = (cellSize, colIndex, rowIndex) => {
   };
 };
 
-const isCellOccupied = (points, row, col) => {
-  return points[row][col] === 1;
+const isCellOccupied = (cells, row, col) => {
+  return cells[row][col] === 1;
 };
 
-const drawCells = (points, width, height, cellSize, color) => {
+const drawOccupiedCell = (cells, row, col, cellSize, color) => {
+  if (isCellOccupied(cells, row, col)) {
+    const cellDimension = calcCellDimension(cellSize, col, row);
+    r.DrawRectangleRec(cellDimension, color);
+  }
+};
+
+const drawCells = ({ cells, width, height }, cellSize, color) => {
   for (let row = 0; row < height; row++)
     for (let col = 0; col < width; col++) {
-      if (isCellOccupied(points, row, col)) {
-        const cellDimension = calcCellDimension(cellSize, col, row);
-        r.DrawRectangleRec(cellDimension, color);
-      }
+      drawOccupiedCell(cells, row, col, cellSize, color);
     }
 };
 
-const moveCell = (points, row, targetRow, col) => {
-  points[row][col] = 0;
-  points[targetRow][col] = 1;
+const isInBounds = (cells, row, col) => {
+  return col >= 0 && col < cells[0].length && row >= 0 && row < cells.length;
 };
 
-const findTargetRow = (points, speed, height, row, col) => {
+const moveCellVertically = (cells, row, targetRow, col) => {
+  cells[row][col] = 0;
+  cells[targetRow][col] = 1;
+};
+
+const moveCellDiagonally = (cells, row, col) => {
+  const direction = r.GetRandomValue(0, 1) === 0 ? -1 : 1;
+  const nextCol = col + direction;
+  const nextRow = row + 1;
+
+  if (isInBounds(cells, nextRow, nextCol) && cells[nextRow][nextCol] === 0) {
+    cells[row][col] = 0;
+    cells[nextRow][nextCol] = 1;
+  }
+};
+
+const findTargetRow = (cells, speed, height, row, col) => {
   let targetRow = row;
 
   for (let step = 1; step <= speed; step++) {
     let nextRow = row + step;
 
-    if (nextRow >= height || isCellOccupied(points, nextRow, col)) break;
+    if (nextRow >= height || isCellOccupied(cells, nextRow, col)) break;
 
     targetRow = nextRow;
   }
   return targetRow;
 };
 
-const update = (world) => {
-  const {
-    grid: { points, width, height },
-    speed,
-    cellSize,
-  } = world;
-
-  if (r.IsMouseButtonDown(r.MOUSE_BUTTON_LEFT)) {
-    const mouse = r.GetMousePosition();
-    createSand(points, mouse, cellSize);
-  }
-
+const updateCells = ({ height, width, cells }, speed) => {
   for (let row = height - 1; row >= 0; row--)
-    for (let col = 0; col < width; col++) {
-      if (isCellOccupied(points, row, col)) {
-        let targetRow = findTargetRow(points, speed, height, row, col);
+    for (let col = width - 1; col >= 0; col--) {
+      if (isCellOccupied(cells, row, col)) {
+        let targetRow = findTargetRow(cells, speed, height, row, col);
 
-        moveCellDownward(points, row, targetRow, col);
+        if (targetRow > row) {
+          moveCellVertically(cells, row, targetRow, col);
+        } else {
+          moveCellDiagonally(cells, targetRow, col);
+        }
       }
     }
 };
 
+const update = (world) => {
+  const { grid, speed, cellSize } = world;
+
+  if (r.IsMouseButtonDown(r.MOUSE_BUTTON_LEFT)) {
+    const mouse = r.GetMousePosition();
+    if (mouse.y >= 0 && mouse.y < grid.height * cellSize) {
+      createSand(grid, mouse, cellSize);
+    }
+  }
+
+  updateCells(grid, speed);
+};
+
 const draw = (world) => {
-  const {
-    grid: { points, width, height },
-    cellSize,
-    sandColor,
-  } = world;
+  const { grid, cellSize, sandColor, bgColor } = world;
 
   r.BeginDrawing();
-  r.ClearBackground(r.BLACK);
+  r.ClearBackground(bgColor);
 
-  drawCells(points, width, height, cellSize, sandColor);
+  drawCells(grid, cellSize, sandColor);
 
   r.EndDrawing();
 };
