@@ -23,6 +23,8 @@ grid.points = Array.from({ length: grid.height }, () =>
 - I didn't use the `Array.from()` outside the object , because it is complex operation ,
   compare ....width: SCREEN.WIDTH / cellSize --> this is simpler that Array.from () .
 
+- that is the reason ,I kept `width,height` inside grid object
+
 ## drawCells
 
 AT STEP-3
