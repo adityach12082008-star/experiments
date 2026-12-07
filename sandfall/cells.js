@@ -14,17 +14,17 @@ const isCellOccupied = (cells, row, col) => {
   return cells[row][col] === 1;
 };
 
-const drawOccupiedCell = (cells, row, col, cellSize, color) => {
-  if (isCellOccupied(cells, row, col)) {
-    const cellDimension = calcCellDimension(cellSize, col, row);
-    r.DrawRectangleRec(cellDimension, color);
-  }
+const drawOccupiedCell = (row, col, cellSize, color) => {
+  const cellDimension = calcCellDimension(cellSize, col, row);
+  r.DrawRectangleRec(cellDimension, color);
 };
 
 const draw = ({ cells, width, height }, cellSize, color) => {
   for (let row = 0; row < height; row++)
     for (let col = 0; col < width; col++) {
-      drawOccupiedCell(cells, row, col, cellSize, color);
+      if (isCellOccupied(cells, row, col)) {
+        drawOccupiedCell(row, col, cellSize, color);
+      }
     }
 };
 
@@ -59,9 +59,7 @@ const findTargetRow = (cells, speed, row, col) => {
   return targetRow;
 };
 
-const moveCells = (cells, speed, row, col) => {
-  let targetRow = findTargetRow(cells, speed, row, col);
-
+const moveCells = (cells, targetRow, row, col) => {
   if (targetRow > row) {
     moveCellVertically(cells, row, targetRow, col);
   } else {
@@ -73,7 +71,8 @@ const update = (cells, speed) => {
   for (let row = cells.length - 1; row >= 0; row--)
     for (let col = cells[row].length - 1; col >= 0; col--) {
       if (isCellOccupied(cells, row, col)) {
-        moveCells(cells, speed, row, col);
+        const targetRow = findTargetRow(cells, speed, row, col);
+        moveCells(cells, targetRow, row, col);
       }
     }
 };

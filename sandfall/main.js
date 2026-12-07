@@ -30,6 +30,9 @@ const setup = () => {
   return { grid, cellSize, speed, sandColor, bgColor };
 };
 
+// I temporarily wrote this function here because ,I will add water,etc...Instead of creating sand file,I choosed to keep here
+// when I added water ,I will create seperate files.
+
 const createSand = (cells, mouse, cellSize) => {
   const col = Math.floor(mouse.x / cellSize);
   const row = Math.floor(mouse.y / cellSize);
@@ -46,6 +49,7 @@ const update = (world) => {
 
   if (r.IsMouseButtonDown(r.MOUSE_BUTTON_LEFT)) {
     const mouse = r.GetMousePosition();
+
     createSand(grid.cells, mouse, cellSize);
   }
 
