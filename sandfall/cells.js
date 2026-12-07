@@ -59,17 +59,21 @@ const findTargetRow = (cells, speed, row, col) => {
   return targetRow;
 };
 
+const moveCells = (cells, speed, row, col) => {
+  let targetRow = findTargetRow(cells, speed, row, col);
+
+  if (targetRow > row) {
+    moveCellVertically(cells, row, targetRow, col);
+  } else {
+    moveCellDiagonally(cells, targetRow, col);
+  }
+};
+
 const update = (cells, speed) => {
   for (let row = cells.length - 1; row >= 0; row--)
     for (let col = cells[row].length - 1; col >= 0; col--) {
       if (isCellOccupied(cells, row, col)) {
-        let targetRow = findTargetRow(cells, speed, row, col);
-
-        if (targetRow > row) {
-          moveCellVertically(cells, row, targetRow, col);
-        } else {
-          moveCellDiagonally(cells, targetRow, col);
-        }
+        moveCells(cells, speed, row, col);
       }
     }
 };

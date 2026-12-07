@@ -30,7 +30,7 @@ const setup = () => {
   return { grid, cellSize, speed, sandColor, bgColor };
 };
 
-const createSand = ({ cells }, mouse, cellSize) => {
+const createSand = (cells, mouse, cellSize) => {
   const col = Math.floor(mouse.x / cellSize);
   const row = Math.floor(mouse.y / cellSize);
 
@@ -46,7 +46,7 @@ const update = (world) => {
 
   if (r.IsMouseButtonDown(r.MOUSE_BUTTON_LEFT)) {
     const mouse = r.GetMousePosition();
-    createSand(grid, mouse, cellSize);
+    createSand(grid.cells, mouse, cellSize);
   }
 
   cells.update(grid.cells, speed);
