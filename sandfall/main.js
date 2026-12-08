@@ -12,7 +12,7 @@ const setup = () => {
   r.InitWindow(SCREEN.WIDTH, SCREEN.HEIGHT, "sand fall");
   r.SetTargetFPS(SCREEN.FPS);
 
-  const cellSize = 6;
+  const cellSize = 1;
   const speed = 1;
   const sandColor = { r: 230, g: 194, b: 136, a: 255 };
   const bgColor = { r: 32, g: 37, b: 43, a: 255 };
